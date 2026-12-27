@@ -10,13 +10,15 @@ from datetime import datetime
 import os
 from dotenv import load_dotenv
 load_dotenv()
-SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 
 # --- CONFIG ---
-PORT = "COM6"
+PORT = os.getenv("SERIAL_PORT", "COM6")
 BAUD = 9600
 
-SUPABASE_KEY =  os.getenv("SUPABASE_KEY")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise SystemExit("Set SUPABASE_URL and SUPABASE_KEY in .env before starting OKI.")
 
 app = Flask(__name__)
 CORS(app)

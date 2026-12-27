@@ -10,8 +10,10 @@ import time
 # --- CONFIG ---
 PORT = os.getenv("SERIAL_PORT", "COM6")
 BAUD = 9600
-SUPABASE_URL = os.environ["SUPABASE_URL"]
-SUPABASE_KEY = os.environ["SUPABASE_KEY"]
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
+SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise SystemExit("Set SUPABASE_URL and SUPABASE_KEY in .env before starting OKI.")
 
 headers = {
     "apikey": SUPABASE_KEY,
